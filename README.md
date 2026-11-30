@@ -40,4 +40,4 @@ cargo install --path .
 It creates a hidden text file in the home directory
 `~/.notes-rs`
 after running for the first time.
-You must edit and recompile (cargo build) the code for a user-defined path, or use the -f flag for custom filename
+You must edit and recompile (cargo build) the code for a user-defined path
