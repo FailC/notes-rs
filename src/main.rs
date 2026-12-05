@@ -177,7 +177,8 @@ fn main() {
             eprintln!("DEBUG: not valid input");
             eprintln!("{e}");
         }
-        if user_input.chars().next().expect("ERROR: user input empty") == 'y' {
+        let choice = user_input .chars().next().expect("ERROR: user input empty").to_ascii_lowercase();
+        if choice == 'y' {
             println!("INFO: creating file: {:?}", &path);
             File::create(&path).expect("created file");
         }
