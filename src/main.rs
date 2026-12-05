@@ -170,9 +170,17 @@ fn main() {
     // check filepath
     if !path.is_file() {
         println!("INFO: file doesn't exist");
-        //TODO creates new file, even if user maybe didnt want to
-        println!("INFO: creating file: {:?}", &path);
-        File::create(&path).expect("created file");
+        print!("create file {:?} ? [y N] ", &path);
+        std::io::stdout().flush().expect("WARN: Failed to flush stdout");
+        let mut user_input = String::new();
+        if let Err(e) = std::io::stdin().read_line(&mut user_input) {
+            eprintln!("DEBUG: not valid input");
+            eprintln!("{e}");
+        }
+        if user_input.chars().next().expect("ERROR: user input empty") == 'y' {
+            println!("INFO: creating file: {:?}", &path);
+            File::create(&path).expect("created file");
+        }
     }
 
     if let Some(note) = args.note {
