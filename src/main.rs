@@ -171,13 +171,19 @@ fn main() {
     if !path.is_file() {
         println!("INFO: file doesn't exist");
         print!("create file {:?} ? [y N] ", &path);
-        std::io::stdout().flush().expect("WARN: Failed to flush stdout");
+        std::io::stdout()
+            .flush()
+            .expect("WARN: Failed to flush stdout");
         let mut user_input = String::new();
         if let Err(e) = std::io::stdin().read_line(&mut user_input) {
             eprintln!("DEBUG: not valid input");
             eprintln!("{e}");
         }
-        let choice = user_input .chars().next().expect("ERROR: user input empty").to_ascii_lowercase();
+        let choice = user_input
+            .chars()
+            .next()
+            .expect("ERROR: user input empty")
+            .to_ascii_lowercase();
         if choice == 'y' {
             println!("INFO: creating file: {:?}", &path);
             File::create(&path).expect("created file");
